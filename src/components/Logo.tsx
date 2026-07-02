@@ -6,7 +6,7 @@ interface LogoProps {
 export default function Logo({ size = 120, className = "" }: LogoProps) {
   return (
     <img 
-      src="/logo61.jpeg" 
+      src="/images/logo61.jpeg" 
       alt="OZecu Logo" 
       width={size} 
       height={size * 0.42} 
