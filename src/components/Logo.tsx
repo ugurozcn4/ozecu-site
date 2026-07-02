@@ -6,12 +6,10 @@ interface LogoProps {
 export default function Logo({ size = 120, className = "" }: LogoProps) {
   return (
     <img 
-      src="/images/logo61.jpeg" 
+      src="/images/logo61-removebg-preview.png" 
       alt="OZecu Logo" 
-      width={size} 
-      height={size * 0.42} 
       className={className} 
-      style={{ objectFit: 'contain', display: 'block' }}
+      style={{ height: '55px', width: 'auto', objectFit: 'contain', display: 'block' }}
     />
   );
 }
