@@ -1,15 +1,10 @@
-interface LogoProps {
-  size?: number;
-  className?: string;
-}
-
-export default function Logo({ size = 120, className = "" }: LogoProps) {
+export default function Logo({ className = "" }: { className?: string }) {
   return (
     <img 
-      src="/logo61-removebg-preview.png" 
-      alt="OZecu Logo" 
+      src="/images/logo61-removebg-preview.png" 
+      alt="OZecu" 
       className={className} 
-      style={{ height: '55px', width: 'auto', objectFit: 'contain', display: 'block' }}
+      style={{ height: '50px', width: 'auto', display: 'block' }}
     />
   );
 }
