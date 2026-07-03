@@ -19,7 +19,7 @@ export default function Footer() {
         }}
       >
         <Logo size={90} />
-        <div style={{ fontSize: 13, color: "#888" }}>© 2018 OZecu. Tüm hakları saklıdır.</div>
+        <div style={{ fontSize: 13, color: "#888" }}>© 2026 OZecu. Tüm hakları saklıdır.</div>
         <div style={{ display: "flex", gap: 20 }}>
           <a href="mailto:info@ozecu.com" style={{ fontSize: 12, color: "#888", textDecoration: "none", letterSpacing: 1, textTransform: "uppercase" }}>
             info@ozecu.com
