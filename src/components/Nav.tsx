@@ -34,7 +34,7 @@ export default function Nav() {
       }}
     >
       <a href="#" aria-label="OZecu Ana Sayfa" style={{ flex: "0 0 auto" }}>
-        <Logo size={110} />
+        <Logo size={61} />
       </a>
 
       <div
