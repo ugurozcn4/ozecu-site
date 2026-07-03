@@ -1,10 +1,10 @@
-export default function Logo({ className = "" }: { className?: string }) {
+export default function Logo({ className = "", size = 50 }: { className?: string, size?: number }) {
   return (
     <img 
       src="/images/logo61-removebg-preview.png" 
       alt="OZecu" 
       className={className} 
-      style={{ height: '50px', width: 'auto', display: 'block' }}
+      style={{ height: size + 'px', width: 'auto', display: 'block' }}
     />
   );
 }
