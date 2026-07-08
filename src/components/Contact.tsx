@@ -133,8 +133,8 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
               style={{
-                background: "rgba(232,22,30,0.06)",
-                border: "1.5px solid rgba(232,22,30,0.35)",
+                background: "#181818",
+                border: "1px solid #242424",
                 borderRadius: 4,
                 padding: "20px 24px",
                 display: "flex",
@@ -143,17 +143,16 @@ export default function Contact() {
                 textDecoration: "none",
                 color: "#fff",
                 transition: "all 0.2s",
-                marginTop: 4,
               }}
             >
-              <div style={{ width: 44, height: 44, background: "rgba(232,22,30,0.15)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                <MapPin size={22} color="#e8161e" />
+              <div style={{ width: 44, height: 44, background: "rgba(52,211,153,0.1)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <MapPin size={20} color="#34d399" />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 12, color: "#888", letterSpacing: 1, textTransform: "uppercase", marginBottom: 2 }}>Konum</div>
-                <div style={{ fontWeight: 700, fontSize: 15 }}>Yol Tarifi Al — Google Maps</div>
+                <div style={{ fontWeight: 600, fontSize: 15 }}>Yol Tarifi Al — Google Maps</div>
               </div>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e8161e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M7 17L17 7M7 7h10v10" />
               </svg>
             </a>
