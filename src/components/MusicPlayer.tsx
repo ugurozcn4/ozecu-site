@@ -7,7 +7,7 @@ const tracks = [
   { title: "Phonk Drift 03", artist: "OZecu Mix", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3" },
   { title: "Phonk Drift 04", artist: "OZecu Mix", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" },
   { title: "Phonk Drift 05", artist: "OZecu Mix", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
-  { title: "Phonk Drift 06", artist: "OZecu Mix", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3" },
+  { title: "Selam Trabzonuma", artist: "Hayri Yaşar — Kara Gülle", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3" },
 ];
 
 export default function MusicPlayer() {
@@ -15,20 +15,23 @@ export default function MusicPlayer() {
   const [trackIdx, setTrackIdx] = useState(0);
   const [volume, setVolume] = useState(0.3);
   const [showVolume, setShowVolume] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
+  // Sync volume without reloading track
   useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.volume = volume;
+    if (audioRef.current) audioRef.current.volume = volume;
   }, [volume]);
 
+  // Auto-start on first user interaction
   useEffect(() => {
+    if (playing) return;
     const tryStart = () => {
       const audio = audioRef.current;
-      if (!audio || playing) return;
+      if (!audio) return;
       audio.volume = 0.3;
-      audio.play().then(() => { setPlaying(true); setVolume(0.3); }).catch(() => {});
+      audio.play()
+        .then(() => { setPlaying(true); setVolume(0.3); })
+        .catch(() => {});
     };
     window.addEventListener("click", tryStart, { once: true });
     window.addEventListener("scroll", tryStart, { once: true });
@@ -55,21 +58,22 @@ export default function MusicPlayer() {
   const nextTrack = () => {
     const newIdx = (trackIdx + 1) % tracks.length;
     setTrackIdx(newIdx);
-    const audio = audioRef.current;
-    if (audio) {
-      audio.src = tracks[newIdx].src;
+    setTimeout(() => {
+      const audio = audioRef.current;
+      if (!audio) return;
       audio.volume = volume;
       if (playing) audio.play().catch(() => {});
-    }
+    }, 0);
   };
 
   const track = tracks[trackIdx];
 
   return (
+    // bottom: 96 → clears the logo area (logo sits at bottom: 28, ~60px tall)
     <div
       style={{
         position: "fixed",
-        bottom: 28,
+        bottom: 100,
         left: 28,
         zIndex: 500,
         display: "flex",
@@ -82,14 +86,20 @@ export default function MusicPlayer() {
         padding: "8px 14px 8px 8px",
       }}
     >
-      <audio ref={audioRef} src={track.src} loop={false} onEnded={nextTrack} preload="auto" />
+      <audio
+        ref={audioRef}
+        src={track.src}
+        loop={false}
+        onEnded={nextTrack}
+        preload="auto"
+      />
 
       <button
         onClick={togglePlay}
         aria-label={playing ? "Durdur" : "Çal"}
         style={{
           width: 36, height: 36, background: "#e8161e", border: "none", borderRadius: "50%",
-          color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
+          cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
         }}
       >
         {playing ? <Pause size={14} color="#fff" /> : <Play size={14} color="#fff" />}
@@ -107,15 +117,15 @@ export default function MusicPlayer() {
       <button
         onClick={nextTrack}
         aria-label="Sonraki şarkı"
-        style={{ width: 28, height: 28, background: "transparent", border: "none", color: "#888", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
+        style={{ width: 28, height: 28, background: "transparent", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
       >
         <SkipForward size={14} color="#888" />
       </button>
 
       <button
-        onClick={() => setShowVolume(!showVolume)}
+        onClick={() => setShowVolume((v) => !v)}
         aria-label="Ses"
-        style={{ width: 28, height: 28, background: "transparent", border: "none", color: "#888", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
+        style={{ width: 28, height: 28, background: "transparent", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
       >
         {volume === 0 ? <VolumeX size={14} color="#888" /> : <Volume2 size={14} color="#888" />}
       </button>
