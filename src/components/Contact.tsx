@@ -1,5 +1,8 @@
+import { Phone, Mail, MapPin } from "lucide-react";
+
 const WHATSAPP = "https://wa.me/905319477416";
 const INSTAGRAM = "https://www.instagram.com/oz.ecu/";
+const MAPS = "https://maps.app.goo.gl/ybMgoK1XUkjtSgTo6";
 
 export default function Contact() {
   return (
@@ -15,6 +18,8 @@ export default function Contact() {
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }} className="contact-grid">
           <div className="reveal" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+
+            {/* WhatsApp */}
             <a
               href={WHATSAPP}
               target="_blank"
@@ -43,6 +48,7 @@ export default function Contact() {
               </div>
             </a>
 
+            {/* Telefon */}
             <a
               href="tel:+905319477416"
               style={{
@@ -58,8 +64,8 @@ export default function Contact() {
                 transition: "all 0.2s",
               }}
             >
-              <div style={{ width: 44, height: 44, background: "rgba(232,22,30,0.1)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 20 }}>
-                📞
+              <div style={{ width: 44, height: 44, background: "rgba(232,22,30,0.1)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <Phone size={20} color="#e8161e" />
               </div>
               <div>
                 <div style={{ fontSize: 12, color: "#888", letterSpacing: 1, textTransform: "uppercase", marginBottom: 2 }}>Telefon</div>
@@ -67,6 +73,7 @@ export default function Contact() {
               </div>
             </a>
 
+            {/* E-posta */}
             <a
               href="mailto:info@ozecu.com"
               style={{
@@ -82,8 +89,8 @@ export default function Contact() {
                 transition: "all 0.2s",
               }}
             >
-              <div style={{ width: 44, height: 44, background: "rgba(74,158,255,0.1)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 20 }}>
-                ✉️
+              <div style={{ width: 44, height: 44, background: "rgba(74,158,255,0.1)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <Mail size={20} color="#4a9eff" />
               </div>
               <div>
                 <div style={{ fontSize: 12, color: "#888", letterSpacing: 1, textTransform: "uppercase", marginBottom: 2 }}>E-posta</div>
@@ -91,6 +98,7 @@ export default function Contact() {
               </div>
             </a>
 
+            {/* Instagram */}
             <a
               href={INSTAGRAM}
               target="_blank"
@@ -117,6 +125,37 @@ export default function Contact() {
                 <div style={{ fontSize: 12, color: "#888", letterSpacing: 1, textTransform: "uppercase", marginBottom: 2 }}>Instagram</div>
                 <div style={{ fontWeight: 600, fontSize: 15 }}>@oz.ecu</div>
               </div>
+            </a>
+
+            {/* Google Maps */}
+            <a
+              href={MAPS}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                background: "rgba(232,22,30,0.06)",
+                border: "1.5px solid rgba(232,22,30,0.35)",
+                borderRadius: 4,
+                padding: "20px 24px",
+                display: "flex",
+                alignItems: "center",
+                gap: 16,
+                textDecoration: "none",
+                color: "#fff",
+                transition: "all 0.2s",
+                marginTop: 4,
+              }}
+            >
+              <div style={{ width: 44, height: 44, background: "rgba(232,22,30,0.15)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <MapPin size={22} color="#e8161e" />
+              </div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 12, color: "#888", letterSpacing: 1, textTransform: "uppercase", marginBottom: 2 }}>Konum</div>
+                <div style={{ fontWeight: 700, fontSize: 15 }}>Yol Tarifi Al — Google Maps</div>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e8161e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17L17 7M7 7h10v10" />
+              </svg>
             </a>
           </div>
 

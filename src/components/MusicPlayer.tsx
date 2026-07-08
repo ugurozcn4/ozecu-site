@@ -1,38 +1,13 @@
 import { useState, useEffect, useRef } from "react";
+import { Play, Pause, SkipForward, Volume2, VolumeX } from "lucide-react";
 
-// Müzik çalar — otomatik başlar (%30 ses), loop, değiştir/durdur/ses kısma.
-// Telifsiz (royalty-free) phonk tarzı hızlı tempolu parçalar (SoundHelix).
 const tracks = [
-  {
-    title: "Phonk Drift 01",
-    artist: "OZecu Mix",
-    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3",
-  },
-  {
-    title: "Phonk Drift 02",
-    artist: "OZecu Mix",
-    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-  },
-  {
-    title: "Phonk Drift 03",
-    artist: "OZecu Mix",
-    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3",
-  },
-  {
-    title: "Phonk Drift 04",
-    artist: "OZecu Mix",
-    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3",
-  },
-  {
-    title: "Phonk Drift 05",
-    artist: "OZecu Mix",
-    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
-  },
-  {
-    title: "Phonk Drift 06",
-    artist: "OZecu Mix",
-    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3",
-  },
+  { title: "Phonk Drift 01", artist: "OZecu Mix", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" },
+  { title: "Phonk Drift 02", artist: "OZecu Mix", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+  { title: "Phonk Drift 03", artist: "OZecu Mix", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3" },
+  { title: "Phonk Drift 04", artist: "OZecu Mix", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" },
+  { title: "Phonk Drift 05", artist: "OZecu Mix", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
+  { title: "Phonk Drift 06", artist: "OZecu Mix", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3" },
 ];
 
 export default function MusicPlayer() {
@@ -48,19 +23,12 @@ export default function MusicPlayer() {
     audio.volume = volume;
   }, [volume]);
 
-  // Otomatik başlatma — tarayıcı engelleyebilir, ilk etkileşimde dener
   useEffect(() => {
     const tryStart = () => {
       const audio = audioRef.current;
       if (!audio || playing) return;
       audio.volume = 0.3;
-      audio
-        .play()
-        .then(() => {
-          setPlaying(true);
-          setVolume(0.3);
-        })
-        .catch(() => {});
+      audio.play().then(() => { setPlaying(true); setVolume(0.3); }).catch(() => {});
     };
     window.addEventListener("click", tryStart, { once: true });
     window.addEventListener("scroll", tryStart, { once: true });
@@ -80,10 +48,7 @@ export default function MusicPlayer() {
       setPlaying(false);
     } else {
       audio.volume = volume;
-      audio
-        .play()
-        .then(() => setPlaying(true))
-        .catch(() => {});
+      audio.play().then(() => setPlaying(true)).catch(() => {});
     }
   };
 
@@ -94,14 +59,8 @@ export default function MusicPlayer() {
     if (audio) {
       audio.src = tracks[newIdx].src;
       audio.volume = volume;
-      if (playing) {
-        audio.play().catch(() => {});
-      }
+      if (playing) audio.play().catch(() => {});
     }
-  };
-
-  const onEnded = () => {
-    nextTrack();
   };
 
   const track = tracks[trackIdx];
@@ -123,42 +82,21 @@ export default function MusicPlayer() {
         padding: "8px 14px 8px 8px",
       }}
     >
-      <audio ref={audioRef} src={track.src} loop={false} onEnded={onEnded} preload="auto" />
+      <audio ref={audioRef} src={track.src} loop={false} onEnded={nextTrack} preload="auto" />
 
       <button
         onClick={togglePlay}
         aria-label={playing ? "Durdur" : "Çal"}
         style={{
-          width: 36,
-          height: 36,
-          background: "#e8161e",
-          border: "none",
-          borderRadius: "50%",
-          color: "#fff",
-          cursor: "pointer",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: 14,
-          flexShrink: 0,
+          width: 36, height: 36, background: "#e8161e", border: "none", borderRadius: "50%",
+          color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
         }}
       >
-        {playing ? "❚❚" : "▶"}
+        {playing ? <Pause size={14} color="#fff" /> : <Play size={14} color="#fff" />}
       </button>
 
       <div style={{ maxWidth: 130, overflow: "hidden" }}>
-        <div
-          className="font-display"
-          style={{
-            fontSize: 12,
-            fontWeight: 700,
-            color: "#fff",
-            whiteSpace: "nowrap",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            lineHeight: 1.2,
-          }}
-        >
+        <div className="font-display" style={{ fontSize: 12, fontWeight: 700, color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", lineHeight: 1.2 }}>
           {track.title}
         </div>
         <div style={{ fontSize: 9, color: "#888", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
@@ -169,56 +107,24 @@ export default function MusicPlayer() {
       <button
         onClick={nextTrack}
         aria-label="Sonraki şarkı"
-        style={{
-          width: 28,
-          height: 28,
-          background: "transparent",
-          border: "none",
-          color: "#888",
-          cursor: "pointer",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: 12,
-          flexShrink: 0,
-        }}
+        style={{ width: 28, height: 28, background: "transparent", border: "none", color: "#888", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
       >
-        ⏭
+        <SkipForward size={14} color="#888" />
       </button>
 
       <button
         onClick={() => setShowVolume(!showVolume)}
         aria-label="Ses"
-        style={{
-          width: 28,
-          height: 28,
-          background: "transparent",
-          border: "none",
-          color: "#888",
-          cursor: "pointer",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: 14,
-          flexShrink: 0,
-        }}
+        style={{ width: 28, height: 28, background: "transparent", border: "none", color: "#888", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
       >
-        {volume === 0 ? "🔇" : volume < 0.5 ? "🔉" : "🔊"}
+        {volume === 0 ? <VolumeX size={14} color="#888" /> : <Volume2 size={14} color="#888" />}
       </button>
 
       {showVolume && (
         <input
-          type="range"
-          min={0}
-          max={1}
-          step={0.05}
-          value={volume}
+          type="range" min={0} max={1} step={0.05} value={volume}
           onChange={(e) => setVolume(parseFloat(e.target.value))}
-          style={{
-            width: 70,
-            accentColor: "#e8161e",
-            cursor: "pointer",
-          }}
+          style={{ width: 70, accentColor: "#e8161e", cursor: "pointer" }}
         />
       )}
     </div>

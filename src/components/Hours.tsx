@@ -1,3 +1,5 @@
+import { CalendarCheck, Timer } from "lucide-react";
+
 const days = [
   { day: "Pazartesi", time: "09:00 – 17:00", status: "Açık", cls: "open" },
   { day: "Salı", time: "09:00 – 17:00", status: "Açık", cls: "open" },
@@ -70,7 +72,9 @@ export default function Hours() {
 
           <div className="reveal reveal-delay-1" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             <div style={{ background: "#181818", border: "1px solid #242424", borderRadius: 4, padding: 24, display: "flex", gap: 16, alignItems: "flex-start" }}>
-              <div style={{ fontSize: 24, flexShrink: 0 }}>📅</div>
+              <div style={{ width: 44, height: 44, background: "rgba(232,22,30,0.1)", border: "1px solid rgba(232,22,30,0.2)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <CalendarCheck size={20} color="#e8161e" />
+              </div>
               <div>
                 <h3 className="font-display" style={{ fontSize: 16, fontWeight: 700, textTransform: "uppercase", marginBottom: 4 }}>
                   Randevu Alın
@@ -82,7 +86,9 @@ export default function Hours() {
               </div>
             </div>
             <div style={{ background: "#181818", border: "1px solid #242424", borderRadius: 4, padding: 24, display: "flex", gap: 16, alignItems: "flex-start" }}>
-              <div style={{ fontSize: 24, flexShrink: 0 }}>⏱️</div>
+              <div style={{ width: 44, height: 44, background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.2)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <Timer size={20} color="#3b82f6" />
+              </div>
               <div>
                 <h3 className="font-display" style={{ fontSize: 16, fontWeight: 700, textTransform: "uppercase", marginBottom: 4 }}>
                   İşlem Süresi
