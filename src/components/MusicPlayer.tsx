@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Play, Pause, SkipForward, Volume2, VolumeX } from "lucide-react";
+import { Play, Pause, SkipForward, Volume2, VolumeX, X, Music } from "lucide-react";
 
 const tracks = [
   { title: "Phonk Drift 01", artist: "OZecu Mix", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" },
@@ -15,6 +15,7 @@ export default function MusicPlayer() {
   const [trackIdx, setTrackIdx] = useState(0);
   const [volume, setVolume] = useState(0.3);
   const [showVolume, setShowVolume] = useState(false);
+  const [visible, setVisible] = useState(true);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   // Sync volume without reloading track
@@ -68,8 +69,41 @@ export default function MusicPlayer() {
 
   const track = tracks[trackIdx];
 
+  const closePlayer = () => {
+    const audio = audioRef.current;
+    if (audio) audio.pause();
+    setPlaying(false);
+    setVisible(false);
+  };
+
+  if (!visible) {
+    return (
+      <button
+        onClick={() => setVisible(true)}
+        aria-label="Müzik oynatıcıyı aç"
+        style={{
+          position: "fixed",
+          bottom: 100,
+          left: 28,
+          zIndex: 500,
+          width: 44,
+          height: 44,
+          background: "rgba(10,10,10,0.92)",
+          backdropFilter: "blur(12px)",
+          border: "1px solid #242424",
+          borderRadius: "50%",
+          cursor: "pointer",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Music size={18} color="#e8161e" />
+      </button>
+    );
+  }
+
   return (
-    // bottom: 96 → clears the logo area (logo sits at bottom: 28, ~60px tall)
     <div
       style={{
         position: "fixed",
@@ -137,6 +171,17 @@ export default function MusicPlayer() {
           style={{ width: 70, accentColor: "#e8161e", cursor: "pointer" }}
         />
       )}
+
+      <button
+        onClick={closePlayer}
+        aria-label="Kapat"
+        style={{
+          width: 24, height: 24, background: "transparent", border: "none", cursor: "pointer",
+          display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginLeft: 2,
+        }}
+      >
+        <X size={14} color="#666" />
+      </button>
     </div>
   );
 }
