@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Play, Pause, SkipForward, Volume2, VolumeX, X, Music } from "lucide-react";
 
 type Track =
@@ -6,13 +6,21 @@ type Track =
   | { title: string; artist: string; type: "youtube"; videoId: string };
 
 const tracks: Track[] = [
+  { title: "Selam Trabzonuma", artist: "Hayri Yaşar Karagülle", type: "youtube", videoId: "NGJGZvG4Ra8" },
   { title: "Phonk Drift 01", artist: "OZecu Mix", type: "mp3", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" },
   { title: "Phonk Drift 02", artist: "OZecu Mix", type: "mp3", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
   { title: "Phonk Drift 03", artist: "OZecu Mix", type: "mp3", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3" },
   { title: "Phonk Drift 04", artist: "OZecu Mix", type: "mp3", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" },
   { title: "Phonk Drift 05", artist: "OZecu Mix", type: "mp3", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
-  { title: "Selam Trabzonuma", artist: "Hayri Yaşar Karagülle", type: "youtube", videoId: "NGJGZvG4Ra8" },
 ];
+
+function ytCommand(iframe: HTMLIFrameElement | null, func: string, args: unknown[] = []) {
+  if (!iframe || !iframe.contentWindow) return;
+  iframe.contentWindow.postMessage(
+    JSON.stringify({ event: "command", func, args }),
+    "*"
+  );
+}
 
 export default function MusicPlayer() {
   const [playing, setPlaying] = useState(false);
@@ -22,69 +30,69 @@ export default function MusicPlayer() {
   const [visible, setVisible] = useState(true);
 
   const audioRef = useRef<HTMLAudioElement>(null);
-  const ytPlayerRef = useRef<any>(null);
-  const ytDivRef = useRef<HTMLDivElement>(null);
-  const ytReadyRef = useRef(false);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const trackIdxRef = useRef(0);
+  const playingRef = useRef(false);
   const volumeRef = useRef(30);
   trackIdxRef.current = trackIdx;
+  playingRef.current = playing;
   volumeRef.current = volume;
 
   const track = tracks[trackIdx];
 
-  // Ref to handle next track from YT callback without stale closure
-  const handleNextRef = useRef<() => void>(() => {});
-
-  // Load YT API and create player once
-  useEffect(() => {
-    if (document.getElementById("yt-iframe-api")) return;
-    const tag = document.createElement("script");
-    tag.src = "https://www.youtube.com/iframe_api";
-    tag.id = "yt-iframe-api";
-    document.body.appendChild(tag);
-
-    (window as any).onYouTubeIframeAPIReady = () => {
-      const YT = (window as any).YT;
-      if (!YT || !ytDivRef.current || ytPlayerRef.current) return;
-      ytPlayerRef.current = new YT.Player(ytDivRef.current, {
-        height: "0",
-        width: "0",
-        playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, modestbranding: 1 },
-        events: {
-          onReady: () => { ytReadyRef.current = true; },
-          onStateChange: (e: any) => {
-            const S = (window as any).YT.PlayerState;
-            if (e.data === S.PLAYING) setPlaying(true);
-            if (e.data === S.PAUSED) setPlaying(false);
-            if (e.data === S.ENDED) handleNextRef.current();
-          },
-        },
-      });
-    };
-
-    // If API already loaded
-    if ((window as any).YT && (window as any).YT.Player) {
-      (window as any).onYouTubeIframeAPIReady();
-    }
+  const nextTrack = useCallback(() => {
+    const newIdx = (trackIdxRef.current + 1) % tracks.length;
+    setTrackIdx(newIdx);
+    // playing state will be handled by the track-change effect
   }, []);
+
+  // Listen for YouTube state changes via postMessage
+  useEffect(() => {
+    const handler = (e: MessageEvent) => {
+      if (e.origin !== "https://www.youtube.com") return;
+      let data: any;
+      try { data = JSON.parse(e.data); } catch { return; }
+      if (data.event === "onStateChange") {
+        // 1=playing, 2=paused, 0=ended
+        if (data.info === 1) setPlaying(true);
+        else if (data.info === 2) setPlaying(false);
+        else if (data.info === 0) nextTrack();
+      }
+    };
+    window.addEventListener("message", handler);
+    return () => window.removeEventListener("message", handler);
+  }, [nextTrack]);
 
   // Sync volume
   useEffect(() => {
     if (audioRef.current) audioRef.current.volume = volume / 100;
-    if (ytPlayerRef.current && ytReadyRef.current) ytPlayerRef.current.setVolume(volume);
-  }, [volume]);
-
-  // When track changes, load new source
-  useEffect(() => {
-    if (audioRef.current) audioRef.current.pause();
-    if (ytPlayerRef.current && ytReadyRef.current) ytPlayerRef.current.pauseVideo();
-    setPlaying(false);
-
-    if (track.type === "youtube" && ytPlayerRef.current && ytReadyRef.current) {
-      ytPlayerRef.current.cueVideoById(track.videoId);
+    if (track.type === "youtube") {
+      ytCommand(iframeRef.current, "setVolume", [volume]);
     }
+  }, [volume, track.type]);
+
+  // When track changes: stop everything, load new source
+  useEffect(() => {
+    setPlaying(false);
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+    // YouTube iframe src change handles stopping automatically
   }, [trackIdx]);
+
+  // When playing state changes, send commands
+  useEffect(() => {
+    if (track.type === "youtube") {
+      if (playing) {
+        ytCommand(iframeRef.current, "playVideo");
+        ytCommand(iframeRef.current, "setVolume", [volumeRef.current]);
+      } else {
+        ytCommand(iframeRef.current, "pauseVideo");
+      }
+    }
+  }, [playing, track.type]);
 
   const togglePlay = () => {
     if (track.type === "mp3") {
@@ -98,75 +106,44 @@ export default function MusicPlayer() {
         audio.play().then(() => setPlaying(true)).catch(() => {});
       }
     } else {
-      const yt = ytPlayerRef.current;
-      if (!yt || !ytReadyRef.current) return;
-      if (playing) {
-        yt.pauseVideo();
-      } else {
-        yt.setVolume(volume);
-        yt.playVideo();
-      }
+      setPlaying((p) => !p);
     }
   };
 
   const handleNext = () => {
+    const wasPlaying = playingRef.current;
     const newIdx = (trackIdxRef.current + 1) % tracks.length;
     const newTrack = tracks[newIdx];
-    const wasPlaying = playing;
-
-    // Stop current
-    if (audioRef.current) audioRef.current.pause();
-    if (ytPlayerRef.current && ytReadyRef.current) ytPlayerRef.current.pauseVideo();
     setPlaying(false);
     setTrackIdx(newIdx);
 
-    // Load and play new track
-    setTimeout(() => {
-      if (newTrack.type === "mp3") {
-        const audio = audioRef.current;
-        if (audio) {
-          audio.volume = volumeRef.current / 100;
-          if (wasPlaying) audio.play().then(() => setPlaying(true)).catch(() => {});
+    if (wasPlaying) {
+      setTimeout(() => {
+        if (newTrack.type === "mp3") {
+          const audio = audioRef.current;
+          if (audio) {
+            audio.volume = volumeRef.current / 100;
+            audio.play().then(() => setPlaying(true)).catch(() => {});
+          }
+        } else {
+          // For YouTube, the iframe src change + playing state will trigger playback
+          setPlaying(true);
         }
-      } else {
-        const yt = ytPlayerRef.current;
-        if (yt && ytReadyRef.current) {
-          yt.loadVideoById(newTrack.videoId);
-          yt.setVolume(volumeRef.current);
-          if (wasPlaying) yt.playVideo();
-        }
-      }
-    }, 150);
+      }, 200);
+    }
   };
-  handleNextRef.current = handleNext;
 
   const closePlayer = () => {
     if (audioRef.current) audioRef.current.pause();
-    if (ytPlayerRef.current && ytReadyRef.current) ytPlayerRef.current.pauseVideo();
+    if (track.type === "youtube") ytCommand(iframeRef.current, "pauseVideo");
     setPlaying(false);
     setVisible(false);
   };
 
-  // Auto-start on first user interaction
-  useEffect(() => {
-    if (playing) return;
-    const tryStart = () => {
-      if (track.type === "mp3") {
-        const audio = audioRef.current;
-        if (!audio) return;
-        audio.volume = 0.3;
-        audio.play().then(() => { setPlaying(true); setVolume(30); }).catch(() => {});
-      }
-    };
-    window.addEventListener("click", tryStart, { once: true });
-    window.addEventListener("scroll", tryStart, { once: true });
-    window.addEventListener("touchstart", tryStart, { once: true });
-    return () => {
-      window.removeEventListener("click", tryStart);
-      window.removeEventListener("scroll", tryStart);
-      window.removeEventListener("touchstart", tryStart);
-    };
-  }, [playing, track.type]);
+  // Build YouTube iframe src
+  const ytSrc = track.type === "youtube"
+    ? `https://www.youtube.com/embed/${track.videoId}?enablejsapi=1&controls=0&disablekb=1&fs=0&modestbranding=1&playsinline=1&origin=${encodeURIComponent(window.location.origin)}`
+    : undefined;
 
   if (!visible) {
     return (
@@ -194,10 +171,19 @@ export default function MusicPlayer() {
         border: "1px solid #242424", borderRadius: 30, padding: "8px 14px 8px 8px",
       }}
     >
-      <div ref={ytDivRef} style={{ display: "none" }} />
+      {/* Hidden YouTube iframe — off-screen, NOT display:none */}
+      {track.type === "youtube" && (
+        <iframe
+          ref={iframeRef}
+          src={ytSrc}
+          style={{ position: "fixed", left: -9999, top: -9999, width: 1, height: 1, opacity: 0, pointerEvents: "none", border: "none" }}
+          allow="autoplay; encrypted-media"
+          title="youtube-audio"
+        />
+      )}
 
       {track.type === "mp3" && (
-        <audio ref={audioRef} src={track.src} loop={false} onEnded={handleNext} preload="auto" />
+        <audio ref={audioRef} src={track.src} loop={false} onEnded={nextTrack} preload="auto" />
       )}
 
       <button
