@@ -6,12 +6,12 @@ type Track =
   | { title: string; artist: string; type: "youtube"; videoId: string };
 
 const tracks: Track[] = [
-  { title: "Selam Trabzonuma", artist: "Hayri Yaşar Karagülle", type: "youtube", videoId: "NGJGZvG4Ra8" },
   { title: "Phonk Drift 01", artist: "OZecu Mix", type: "mp3", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" },
   { title: "Phonk Drift 02", artist: "OZecu Mix", type: "mp3", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
   { title: "Phonk Drift 03", artist: "OZecu Mix", type: "mp3", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3" },
   { title: "Phonk Drift 04", artist: "OZecu Mix", type: "mp3", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" },
   { title: "Phonk Drift 05", artist: "OZecu Mix", type: "mp3", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
+  { title: "Selam Trabzonuma", artist: "Hayri Yaşar Karagülle", type: "youtube", videoId: "NGJGZvG4Ra8" },
 ];
 
 function ytCommand(iframe: HTMLIFrameElement | null, func: string, args: unknown[] = []) {
@@ -132,6 +132,31 @@ export default function MusicPlayer() {
       }, 200);
     }
   };
+
+  // Auto-start first phonk song on first user interaction (browsers block pure autoplay)
+  const autoStartedRef = useRef(false);
+  useEffect(() => {
+    if (autoStartedRef.current) return;
+    const tryStart = () => {
+      if (autoStartedRef.current) return;
+      autoStartedRef.current = true;
+      const audio = audioRef.current;
+      if (audio) {
+        audio.volume = volumeRef.current / 100;
+        audio.play().then(() => setPlaying(true)).catch(() => {});
+      }
+    };
+    window.addEventListener("click", tryStart, { once: true });
+    window.addEventListener("scroll", tryStart, { once: true });
+    window.addEventListener("touchstart", tryStart, { once: true });
+    window.addEventListener("keydown", tryStart, { once: true });
+    return () => {
+      window.removeEventListener("click", tryStart);
+      window.removeEventListener("scroll", tryStart);
+      window.removeEventListener("touchstart", tryStart);
+      window.removeEventListener("keydown", tryStart);
+    };
+  }, []);
 
   const closePlayer = () => {
     if (audioRef.current) audioRef.current.pause();
