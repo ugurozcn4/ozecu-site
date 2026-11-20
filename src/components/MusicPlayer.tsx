@@ -28,6 +28,9 @@ export default function MusicPlayer() {
   const [volume, setVolume] = useState(30);
   const [showVolume, setShowVolume] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 600px)").matches : false
+  );
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -38,6 +41,13 @@ export default function MusicPlayer() {
   trackIdxRef.current = trackIdx;
   playingRef.current = playing;
   volumeRef.current = volume;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 600px)");
+    const handler = () => setIsMobile(mq.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
 
   const track = tracks[trackIdx];
 
@@ -176,14 +186,88 @@ export default function MusicPlayer() {
         onClick={() => setVisible(true)}
         aria-label="Müzik oynatıcıyı aç"
         style={{
-          position: "fixed", bottom: 100, left: 28, zIndex: 500,
-          width: 44, height: 44, background: "rgba(10,10,10,0.92)", backdropFilter: "blur(12px)",
+          position: "fixed", bottom: isMobile ? 16 : 100, left: isMobile ? 16 : 28, zIndex: 500,
+          width: 40, height: 40, background: "rgba(10,10,10,0.92)", backdropFilter: "blur(12px)",
           border: "1px solid #242424", borderRadius: "50%", cursor: "pointer",
           display: "flex", alignItems: "center", justifyContent: "center",
         }}
       >
-        <Music size={18} color="#e8161e" />
+        <Music size={16} color="#e8161e" />
       </button>
+    );
+  }
+
+  // Mobile compact layout: a small floating pill
+  if (isMobile) {
+    return (
+      <div
+        style={{
+          position: "fixed", bottom: 16, left: 16, zIndex: 500,
+          display: "flex", alignItems: "center", gap: 6,
+          background: "rgba(10,10,10,0.95)", backdropFilter: "blur(12px)",
+          border: "1px solid #242424", borderRadius: 26, padding: "6px 8px 6px 6px",
+        }}
+      >
+        {track.type === "youtube" && (
+          <iframe
+            ref={iframeRef}
+            src={ytSrc}
+            style={{ position: "fixed", left: -9999, top: -9999, width: 1, height: 1, opacity: 0, pointerEvents: "none", border: "none" }}
+            allow="autoplay; encrypted-media"
+            title="youtube-audio"
+          />
+        )}
+
+        {track.type === "mp3" && (
+          <audio ref={audioRef} src={track.src} loop={false} onEnded={nextTrack} preload="auto" />
+        )}
+
+        <button
+          onClick={togglePlay}
+          aria-label={playing ? "Durdur" : "Çal"}
+          style={{
+            width: 30, height: 30, background: "#e8161e", border: "none", borderRadius: "50%",
+            cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
+          }}
+        >
+          {playing ? <Pause size={12} color="#fff" /> : <Play size={12} color="#fff" />}
+        </button>
+
+        <button
+          onClick={handleNext}
+          aria-label="Sonraki şarkı"
+          style={{ width: 24, height: 24, background: "transparent", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
+        >
+          <SkipForward size={12} color="#888" />
+        </button>
+
+        <button
+          onClick={() => setShowVolume((v) => !v)}
+          aria-label="Ses"
+          style={{ width: 24, height: 24, background: "transparent", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
+        >
+          {volume === 0 ? <VolumeX size={12} color="#888" /> : <Volume2 size={12} color="#888" />}
+        </button>
+
+        {showVolume && (
+          <input
+            type="range" min={0} max={100} step={5} value={volume}
+            onChange={(e) => setVolume(parseInt(e.target.value))}
+            style={{ width: 56, accentColor: "#e8161e", cursor: "pointer" }}
+          />
+        )}
+
+        <button
+          onClick={closePlayer}
+          aria-label="Kapat"
+          style={{
+            width: 22, height: 22, background: "transparent", border: "none", cursor: "pointer",
+            display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginLeft: 1,
+          }}
+        >
+          <X size={12} color="#666" />
+        </button>
+      </div>
     );
   }
 

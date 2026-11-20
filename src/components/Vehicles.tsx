@@ -23,10 +23,17 @@ const categories: Record<Cat, { title: string; desc: string; img: string }> = {
 
 export default function Vehicles() {
   const [active, setActive] = useState<Cat>("binek");
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 600px)").matches : false
+  );
   const cat = categories[active];
 
-  // Kategori değişince fade-in animasyonu için key kullanıyoruz
-  useEffect(() => {}, [active]);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 600px)");
+    const handler = () => setIsMobile(mq.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
 
   return (
     <section id="araclar" style={{ background: "#0a0a0a", padding: "96px 0", overflow: "hidden" }}>
@@ -46,18 +53,20 @@ export default function Vehicles() {
               onClick={() => setActive(c)}
               className="font-display cat-tab"
               style={{
-                fontSize: 15,
+                fontSize: isMobile ? 12 : 15,
                 fontWeight: 700,
                 letterSpacing: 1,
                 textTransform: "uppercase",
                 color: active === c ? "#fff" : "#888",
                 background: "transparent",
                 border: "none",
-                padding: "12px 20px",
+                padding: isMobile ? "10px 12px" : "12px 20px",
                 cursor: "pointer",
                 position: "relative",
                 transition: "color 0.2s",
                 borderBottom: active === c ? "2px solid #e8161e" : "2px solid transparent",
+                flex: isMobile ? "1 1 auto" : "0 0 auto",
+                textAlign: "center",
               }}
             >
               {categories[c].title}
@@ -73,7 +82,7 @@ export default function Vehicles() {
               overflow: "hidden",
               border: "1px solid #242424",
               marginBottom: 24,
-              minHeight: 380,
+              minHeight: isMobile ? 260 : 380,
             }}
           >
             <img
@@ -85,6 +94,7 @@ export default function Vehicles() {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
+                objectPosition: "center",
                 filter: "brightness(0.45) saturate(0.7)",
                 transform: "scale(1.02)",
               }}
@@ -97,17 +107,17 @@ export default function Vehicles() {
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "flex-end",
-                padding: "32px 36px",
+                padding: isMobile ? "20px 18px" : "32px 36px",
               }}
             >
-              <h3 className="font-display" style={{ fontSize: 34, fontWeight: 900, textTransform: "uppercase", letterSpacing: "-0.5px", marginBottom: 10 }}>
+              <h3 className="font-display" style={{ fontSize: isMobile ? 24 : 34, fontWeight: 900, textTransform: "uppercase", letterSpacing: "-0.5px", marginBottom: isMobile ? 8 : 10 }}>
                 {cat.title}
               </h3>
-              <p style={{ fontSize: 14, color: "#ccc", maxWidth: 620, lineHeight: 1.7 }}>{cat.desc}</p>
+              <p style={{ fontSize: isMobile ? 13 : 14, color: "#ccc", maxWidth: 620, lineHeight: 1.6 }}>{cat.desc}</p>
             </div>
             {/* Logo köşede */}
-            <div style={{ position: "absolute", top: 16, right: 16, opacity: 0.9 }}>
-              <Logo size={70} />
+            <div style={{ position: "absolute", top: 12, right: 12, opacity: 0.9 }}>
+              <Logo size={isMobile ? 50 : 70} />
             </div>
           </div>
         </div>
