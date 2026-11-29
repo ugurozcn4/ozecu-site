@@ -1,0 +1,7 @@
+# OZECU - robots.txt
+# Tüm arama motorlarına izin ver
+User-agent: *
+Allow: /
+
+# Sitemap konumu
+Sitemap: https://ozecu.com/sitemap.xml
