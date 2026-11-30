@@ -212,7 +212,7 @@ export default function Calculator() {
 
           <p style={{ fontSize: 12, color: "#888", textAlign: "center", lineHeight: 1.6 }}>
             * Değerler tahminî aralıklardır. Gerçek sonuçlar araca ve mevcut modifikasyonlara göre değişir. Kesin değer
-            için <a href={WHATSAPP} target="_blank" rel="noreferrer" style={{ color: "#e8161e" }}>WhatsApp'tan bilgi alın</a>.
+            için <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" style={{ color: "#e8161e" }}>WhatsApp'tan bilgi alın</a>.
           </p>
         </div>
       </div>

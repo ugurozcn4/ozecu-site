@@ -27,10 +27,10 @@ export default function Footer() {
           <a href="mailto:info@ozecu.com" style={{ fontSize: 12, color: "#888", textDecoration: "none", letterSpacing: 1, textTransform: "uppercase" }}>
             info@ozecu.com
           </a>
-          <a href={INSTAGRAM} target="_blank" rel="noreferrer" style={{ fontSize: 12, color: "#888", textDecoration: "none", letterSpacing: 1, textTransform: "uppercase" }}>
+          <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: "#888", textDecoration: "none", letterSpacing: 1, textTransform: "uppercase" }}>
             Instagram
           </a>
-          <a href={WHATSAPP} target="_blank" rel="noreferrer" style={{ fontSize: 12, color: "#888", textDecoration: "none", letterSpacing: 1, textTransform: "uppercase" }}>
+          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: "#888", textDecoration: "none", letterSpacing: 1, textTransform: "uppercase" }}>
             WhatsApp
           </a>
         </div>

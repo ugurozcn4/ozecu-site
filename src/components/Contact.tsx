@@ -23,7 +23,7 @@ export default function Contact() {
             <a
               href={WHATSAPP}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               style={{
                 background: "#181818",
                 border: "1px solid #242424",
@@ -102,7 +102,7 @@ export default function Contact() {
             <a
               href={INSTAGRAM}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               style={{
                 background: "#181818",
                 border: "1px solid #242424",
@@ -131,7 +131,7 @@ export default function Contact() {
             <a
               href={MAPS}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               style={{
                 background: "#181818",
                 border: "1px solid #242424",

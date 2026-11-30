@@ -112,7 +112,7 @@ export default function Hero() {
           <a
             href={WHATSAPP}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="font-display"
             style={{
               background: "#e8161e",

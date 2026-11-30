@@ -7,6 +7,7 @@ const services = [
     desc: "Fabrika donanımıyla maksimum performans. Ek parça gerektirmez, günlük kullanıma uygundur. Her araca özel mühendis haritası.",
     badge: "Ortalama %20 performans artışı · %15'e varan yakıt tasarrufu",
     img: "/images/services/stage1/Gemini_Generated_Image_hndz47hndz47hndz.png",
+    alt: "Bursa Stage 1 ECU güç yazılımı — profesyonel chip tuning",
     showLogo: false,
   },
   {
@@ -15,6 +16,7 @@ const services = [
     desc: "Vites geçiş sürelerini kısaltır, vuruş azaltır ve gaz tepkisini iyileştirir. Otomatik ve DCT şanzımanlarda performans artışı.",
     badge: "DCT ve otomatik şanzımanlar",
     img: "/images/vehicles/interior/dsg-1536x1152.jpg",
+    alt: "Bursa otomatik şanzıman yazılımı — DSG DCT TCU optimizasyonu",
     showLogo: false,
   },
   {
@@ -23,6 +25,7 @@ const services = [
     desc: "SCR katalizör, AdBlue pompası veya sensör arızalarında yazılım seviyesinde kalıcı çözüm. Güç kısıtlamasını kaldırır. Euro 5/6 desteği.",
     badge: "Tüm ticari ve binek dizel modeller",
     img: "/images/services/stage1/adblue-ariza-cozumu-132937974681167992 copy.jpg",
+    alt: "Bursa AdBlue çözümü — SCR katalizör arıza yazılım çözümü",
     showLogo: false,
   },
   {
@@ -31,6 +34,7 @@ const services = [
     desc: "Tıkanan dizel partikül filtresi, rejenere ışığı ve kara duman sorunlarında yazılım devre dışı bırakma. Kalıcı çözüm.",
     badge: "Tüm dizel motor tipleri desteklenir",
     img: "/images/services/stage1/istockphoto626456166612x6121 copy.jpg",
+    alt: "Bursa DPF FAP çözümü — dizel partikül filtresi yazılım kapatma",
     showLogo: false,
   },
   {
@@ -39,6 +43,7 @@ const services = [
     desc: "EGR valfinden kaynaklanan titreme, çekiş problemi ve arıza kodlarını yazılım seviyesinde kalıcı olarak giderir.",
     badge: "Mekanik ve yazılım EGR arızaları",
     img: "/images/vehicles/interior/WhatsAppImage20260302at16-08-45.jpeg",
+    alt: "Bursa EGR kapatma — EGR valf arıza yazılım çözümü",
     showLogo: false,
   },
   {
@@ -47,6 +52,7 @@ const services = [
     desc: "OBD2 ve profesyonel teşhis cihazlarıyla kapsamlı tarama, arıza kodu okuma ve ECU versiyon analizi.",
     badge: "VAG, BMW, Ford, Mercedes, Fiat ve diğerleri",
     img: "/images/vehicles/dashboard/image_750x_62bc30d874fbf copy.jpg",
+    alt: "Bursa ECU arıza teşhisi — OBD2 DTC arıza kodu okuma",
     showLogo: false,
   },
 ];
@@ -91,7 +97,10 @@ export default function Services() {
               >
                 <img
                   src={s.img}
-                  alt={s.title}
+                  alt={s.alt}
+                  loading="lazy"
+                  width={400}
+                  height={160}
                   style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.6) saturate(0.8)", transition: "all .4s" }}
                 />
                 <span

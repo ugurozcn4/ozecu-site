@@ -70,7 +70,7 @@ export default function Nav() {
         <a
           href={WHATSAPP}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="nav-cta"
           style={{
             background: "#e8161e",
@@ -92,7 +92,7 @@ export default function Nav() {
         <a
           href={INSTAGRAM}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           aria-label="Instagram"
           style={{
             width: 36,
@@ -114,7 +114,7 @@ export default function Nav() {
         <a
           href={WHATSAPP}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           aria-label="WhatsApp"
           style={{
             width: 36,
