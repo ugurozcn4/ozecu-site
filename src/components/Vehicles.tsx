@@ -7,19 +7,19 @@ const categories: Record<Cat, { title: string; desc: string; img: string; alt: s
   binek: {
     title: "Binek Araçlar",
     desc: "Hatchback, sedan, crossover ve station wagon tüm binek araçlarda Stage 1–2 güç yazılımı, DPF, EGR, AdBlue ve DTC off çözümleri. Günlük kullanımda daha canlı gaz tepkisi, düşük yakıt tüketimi ve artan tork. Her marka ve modele özel mühendis haritası.",
-    img: "/images/services/stage1/Gemini_Generated_Image_9kq6kg9kq6kg9kq6.png",
+    img: "/images/services/stage1/bursa-binek-arac-stage1-chip-tuning.png",
     alt: "Bursa binek araç Stage 1 ECU yazılımı — sedan hatchback chip tuning",
   },
   ticari: {
     title: "Ticari Araçlar",
     desc: "Panelvan, kamyonet, minivan ve filo araçlarında Stage 1 güç yazılımı, DPF, EGR, AdBlue ve DTC off çözümleri. Yük altında artan tork, düşen yakıt giderleri ve uzun ömürlü motor performansı. Tüm ticari dizel ve benzin modelleri desteklenir.",
-    img: "/images/services/stage1/Gemini_Generated_Image_8wnvlg8wnvlg8wnv.png",
+    img: "/images/services/stage1/bursa-ticari-arac-ecu-yazilimi.png",
     alt: "Bursa ticari araç ECU yazılımı — panelvan kamyonet chip tuning",
   },
   ismakine: {
     title: "İş Makineleri",
     desc: "Traktör, ekskavatör, yükleyici, forklift ve tarım makinelerinde Stage 1 güç yazılımı, DPF, EGR, AdBlue ve DTC off çözümleri. Daha yüksek çekiş gücü, düşük yakıt tüketimi ve zorlu çalışma koşullarında artan verim. Tüm endüstriyel motor tipleri desteklenir.",
-    img: "/images/vehicles/heavy-machinery/32_greyder_d_web_sitesi_gorselleri_816x570_3.jpg",
+    img: "/images/vehicles/heavy-machinery/bursa-is-makinesi-ecu-yazilimi-traktor.jpg",
     alt: "Bursa iş makinesi ECU yazılımı — traktör ekskavatör motor performans yazılımı",
   },
 };
