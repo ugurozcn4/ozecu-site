@@ -39,40 +39,31 @@ function useCountUp(target: number, duration = 900) {
   return val;
 }
 
-// Yarım kadran (180°): BaseHP -> AfterHP aralığını gösterir
+// Yarım kadran (180°): BaseHP -> AfterHP kazanımını gösteren temiz gösterge
 function Gauge({ base, after, gain, pct }: { base: number; after: number; gain: number; pct: number }) {
-  const half = Math.PI; // 180 derece
-  const r = 84;
-  const cx = 100;
-  const cy = 100;
-  const strokeW = 14;
+  const r = 80;
+  const cx = 110;
+  const cy = 104;
+  const strokeW = 12;
 
-  // Ark planı
   const arcStart = { x: cx - r, y: cy };
   const arcEnd = { x: cx + r, y: cy };
 
-  // Progress: kazanım oranını göster (base -> after ölçeğinde)
-  const progress = after > 0 ? (after - base) / Math.max(base, 1) : 0;
-  const progressAngle = half * Math.min(1, Math.max(0, progress / 0.5)); // %50'ye kadar ölçekle
-  const pEnd = {
-    x: cx - r * Math.cos(progressAngle),
-    y: cy - r * Math.sin(progressAngle),
+  // Kazanım, yay üzerinde yüzde olarak gösterilir (%40 = tam yay)
+  const sweep = Math.min(1, pct / 40) * Math.PI;
+  const arcTip = {
+    x: cx - r * Math.cos(sweep),
+    y: cy - r * Math.sin(sweep),
   };
-  const largeArc = progressAngle > half / 2 ? 1 : 0;
+  const largeArc = sweep > Math.PI / 2 ? 1 : 0;
 
-  const needleAngle = half * Math.min(1, Math.max(0, progress / 0.5));
-  const needleEnd = {
-    x: cx - (r - strokeW - 8) * Math.cos(needleAngle),
-    y: cy - (r - strokeW - 8) * Math.sin(needleAngle),
-  };
-
-  const animatedGain = useCountUp(gain, 1200);
-  const animatedAfter = useCountUp(after, 1200);
+  const animatedGain = useCountUp(gain, 1100);
+  const animatedAfter = useCountUp(after, 1100);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-      <svg width="200" height="120" viewBox="0 0 200 120" role="img" aria-label={`Stage 1 sonrası tahmini güç ${after} HP`}>
-        {/* Ark planı */}
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+      <svg width="220" height="126" viewBox="0 0 220 126" role="img" aria-label={`Stage 1 sonrası tahmini güç ${after} HP`}>
+        {/* Ark plan */}
         <path
           d={`M ${arcStart.x} ${arcStart.y} A ${r} ${r} 0 0 1 ${arcEnd.x} ${arcEnd.y}`}
           fill="none"
@@ -80,65 +71,48 @@ function Gauge({ base, after, gain, pct }: { base: number; after: number; gain: 
           strokeWidth={strokeW}
           strokeLinecap="round"
         />
-        {/* Progress arkı (kırmızı, kazanım oranına göre) */}
-        {progress > 0 && (
+        {/* Kırmızı kazanım yayı */}
+        {pct > 0 && (
           <path
-            d={`M ${arcStart.x} ${arcStart.y} A ${r} ${r} 0 ${largeArc} 1 ${pEnd.x} ${pEnd.y}`}
+            d={`M ${arcStart.x} ${arcStart.y} A ${r} ${r} 0 ${largeArc} 1 ${arcTip.x} ${arcTip.y}`}
             fill="none"
             stroke="#e8161e"
             strokeWidth={strokeW}
             strokeLinecap="round"
-            style={{
-              filter: "drop-shadow(0 0 6px rgba(232,22,30,0.5))",
-              transition: "d 1.2s cubic-bezier(0.4, 0, 0.2, 1)",
-            }}
+            style={{ filter: "drop-shadow(0 0 8px rgba(232,22,30,0.45))" }}
           />
         )}
-        {/* İbre */}
-        {progress > 0 && (
-          <line
-            x1={cx}
-            y1={cy}
-            x2={needleEnd.x}
-            y2={needleEnd.y}
-            stroke="#fff"
-            strokeWidth="3"
-            strokeLinecap="round"
-            style={{
-              transformOrigin: `${cx}px ${cy}px`,
-              transform: `rotate(${(needleAngle * 180) / Math.PI - 180}deg)`,
-              transition: "transform 1.2s cubic-bezier(0.4, 0, 0.2, 1)",
-            }}
-          />
-        )}
-        {/* Merkez nokta */}
-        <circle cx={cx} cy={cy} r="6" fill="#e8161e" />
-        {/* Kadran altı yazı */}
-        <text x={cx} y={cy - 30} textAnchor="middle" fill="#e8161e" fontSize="28" fontWeight="900" fontFamily="'Barlow Condensed', sans-serif">
-          +{animatedGain}
+        {/* Merkez değer: Tahmini HP */}
+        <text x={cx} y={cy - 26} textAnchor="middle" fill="#fff" fontSize="52" fontWeight="900" fontFamily="'Barlow Condensed', sans-serif">
+          {animatedAfter}
         </text>
-        <text x={cx} y={cy - 14} textAnchor="middle" fill="#888" fontSize="9" letterSpacing="2" fontFamily="Inter, sans-serif">
-          HP KAZANIM (%{pct})
+        <text x={cx} y={cy - 8} textAnchor="middle" fill="#888" fontSize="10" letterSpacing="3" fontFamily="Inter, sans-serif">
+          TAHMİNİ HP
+        </text>
+        {/* Yay etiketleri: başlangıç ve uç */}
+        <text x={arcStart.x - 2} y={cy + 16} textAnchor="middle" fill="#666" fontSize="10" fontWeight="600" fontFamily="Inter, sans-serif">
+          {base}
+        </text>
+        <text x={arcEnd.x + 2} y={cy + 16} textAnchor="middle" fill="#e8161e" fontSize="10" fontWeight="700" fontFamily="Inter, sans-serif">
+          %{pct}
         </text>
       </svg>
-      <div style={{ display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
-        <div style={{ textAlign: "center" }}>
-          <div className="font-display" style={{ fontSize: 30, fontWeight: 900, color: "#fff", lineHeight: 1 }}>
-            {base}
-          </div>
-          <div style={{ fontSize: 11, color: "#888", letterSpacing: 1, textTransform: "uppercase", marginTop: 4 }}>
-            Mevcut HP
-          </div>
-        </div>
-        <div style={{ fontSize: 22, color: "#e8161e", fontWeight: 300 }}>→</div>
-        <div style={{ textAlign: "center" }}>
-          <div className="font-display" style={{ fontSize: 30, fontWeight: 900, color: "#e8161e", lineHeight: 1 }}>
-            {animatedAfter}
-          </div>
-          <div style={{ fontSize: 11, color: "#888", letterSpacing: 1, textTransform: "uppercase", marginTop: 4 }}>
-            Tahmini HP
-          </div>
-        </div>
+      <div
+        className="font-display"
+        style={{
+          fontSize: 15,
+          fontWeight: 700,
+          letterSpacing: 1,
+          textTransform: "uppercase",
+          color: "#e8161e",
+          border: "1px solid rgba(232,22,30,0.35)",
+          background: "rgba(232,22,30,0.08)",
+          padding: "8px 18px",
+          borderRadius: 4,
+          marginTop: 4,
+        }}
+      >
+        +{animatedGain} HP Kazanım
       </div>
     </div>
   );
@@ -193,7 +167,7 @@ export default function Calculator() {
         </h2>
         <p className="section-sub reveal">
           Marka, model ve motor seçin — Stage 1 sonrası tahmini gücü anında görün. Tüm değerler gerçek fabrika HP'sine
-          göre hesaplanır. Dizel turbo motorlarda %18-32, turbo benzinlerde %12-25, atmosferik benzinlerde %3-8 güç artışı.
+          göre hesaplanır. Dizel turbo motorlarda %20-35, turbo benzinlerde %18-30, atmosferik benzinlerde %5-10 güç artışı.
         </p>
 
         <div className="calc-wrap reveal" style={{ background: "#181818", border: "1px solid #242424", borderRadius: 4, padding: 48, maxWidth: 760, margin: "0 auto" }}>

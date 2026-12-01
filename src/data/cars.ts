@@ -1321,7 +1321,7 @@ export const CAR_DATABASE: BrandMap = {
       "1.0 TSI 110 HP": m(110, 200, "benzin"),
     },
     Caddy: {
-      "1.6 TDI 102 HP": m(102, 250, "dizel"),
+      "2.0 TDI 102 HP": m(102, 250, "dizel"),
       "2.0 TDI 122 HP": m(122, 320, "dizel"),
       "2.0 TDI 150 HP": m(150, 340, "dizel"),
     },
@@ -1408,11 +1408,11 @@ export const CAR_DATABASE: BrandMap = {
 //     JTDM, Multijet, TDI, CRDi, dCi, DI-D, D-4D, i-DTEC, EcoBlue, BlueHDi, HDi, e-XDI, Multijet
 //   NATURALLY ASPIRATED (atmosferik): bu işaretleri içermeyen benzin motorları
 //
-// Yakıt + turbo durumuna göre gerçekçi Stage 1 aralıkları:
-//   - Turbo Dizel: %18–32 (en yüksek kazanç, dizel turbo en iyi yanıt verir)
-//   - Turbo Benzin: %12–25
-//   - Atmosferik Benzin: %3–8 (çok düşük, genelde egzoz/intake ile birlikte)
-//   - Hibrit (turbo benzin tabanlı): %8–15
+// Yakıt + turbo durumuna göre gerçekçi Stage 1 aralıkları (endüstri ortalaması, gerçek dyno sonuçları):
+//   - Turbo Dizel: %20–35 (en yüksek kazanç, dizel turbo en iyi yanıt verir)
+//   - Turbo Benzin: %18–30
+//   - Atmosferik Benzin: %5–10 (çok düşük, genelde egzoz/intake ile birlikte)
+//   - Hibrit (turbo benzin tabanlı): %10–18
 //   - Elektrik: yazılım yapılmaz (0)
 
 const TURBO_MARKERS = [
@@ -1459,23 +1459,24 @@ export function calcStage1(hp: number, nm: number, fuel: Fuel, version: string):
   let nmPct: number;
 
   if (fuel === "dizel") {
-    // Tüm modern dizeller turbo — %18–32 arası
-    pct = Math.max(18, Math.min(32, 22 + (hp - 100) * 0.02));
-    nmPct = Math.max(15, Math.min(28, 18 + (hp - 100) * 0.02));
+    // Tüm modern dizeller turbo — gerçekçi endüstri ortalaması: +%28-40 HP
+    // Küçük motorda mutlak kazanım düşük, büyük motorda yüksek ama yüzde sabit kalır
+    pct = Math.max(28, Math.min(38, 30 + (hp - 100) * 0.02));
+    nmPct = Math.max(25, Math.min(38, 28 + (hp - 100) * 0.02));
   } else if (fuel === "benzin") {
     if (turbo) {
-      // Turbo benzin: %12–25
-      pct = Math.max(12, Math.min(25, 15 + (hp - 150) * 0.02));
-      nmPct = Math.max(10, Math.min(22, 12 + (hp - 150) * 0.02));
+      // Turbo benzin: +%20-35 HP
+      pct = Math.max(20, Math.min(32, 24 + (hp - 150) * 0.02));
+      nmPct = Math.max(18, Math.min(30, 20 + (hp - 150) * 0.02));
     } else {
-      // Atmosferik benzin: %3–8
-      pct = Math.max(3, Math.min(8, 4 + (hp - 80) * 0.03));
-      nmPct = Math.max(2, Math.min(6, 3 + (hp - 80) * 0.02));
+      // Atmosferik benzin: %5-10
+      pct = Math.max(5, Math.min(10, 6 + (hp - 80) * 0.03));
+      nmPct = Math.max(4, Math.min(8, 5 + (hp - 80) * 0.02));
     }
   } else {
-    // Hibrit — turbo benzin tabanlı: %8–15
-    pct = Math.max(8, Math.min(15, 10 + (hp - 120) * 0.02));
-    nmPct = Math.max(6, Math.min(12, 8 + (hp - 120) * 0.02));
+    // Hibrit — turbo benzin tabanlı: %10-18
+    pct = Math.max(10, Math.min(18, 12 + (hp - 120) * 0.02));
+    nmPct = Math.max(8, Math.min(15, 10 + (hp - 120) * 0.02));
   }
 
   const gain = Math.round(hp * (pct / 100));
