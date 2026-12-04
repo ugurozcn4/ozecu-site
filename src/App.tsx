@@ -4,6 +4,7 @@ import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
 import Vehicles from "./components/Vehicles";
+import Gallery from "./components/Gallery";
 import Stage from "./components/Stage";
 import Calculator from "./components/Calculator";
 import Why from "./components/Why";
@@ -41,6 +42,7 @@ export default function App() {
         <Hero />
         <Services />
         <Vehicles />
+        <Gallery />
         <Stage />
         <Calculator />
         <Why />

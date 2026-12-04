@@ -6,7 +6,7 @@ const INSTAGRAM = "https://www.instagram.com/oz.ecu/";
 
 const navItems = [
   { href: "#hizmetler", label: "Hizmetler" },
-  { href: "#araclar", label: "Araçlar" },
+  { href: "#galeri", label: "Araçlar" },
   { href: "#stage", label: "Stage 1" },
   { href: "#hesap", label: "Güç Hesapla" },
   { href: "#yorumlar", label: "Referanslar" },

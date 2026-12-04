@@ -190,6 +190,17 @@ body {
   transition-delay: 0.3s;
 }
 
+/* Gallery cards */
+.gallery-card:hover img {
+  transform: scale(1.05);
+}
+.gallery-card img {
+  transition: transform 0.5s ease;
+}
+.gallery-card:hover {
+  border-color: #e8161e;
+}
+
 /* Mobile */
 @media (max-width: 900px) {
   .nav-links {
