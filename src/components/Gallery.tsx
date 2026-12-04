@@ -2,14 +2,15 @@ import { useState, useEffect } from "react";
 
 const WHATSAPP = "https://wa.me/905319477416";
 
-type Work = { img: string; title: string; process: string; alt: string; w: number; h: number };
+type Work = { img: string; title: string; process: string; extra?: string; alt: string; w: number; h: number };
 
 const works: Work[] = [
   {
     img: "/images/vehicles/520i_f10.jpeg",
     title: "BMW 520i F10",
     process: "Stage 1 Güç Yazılımı",
-    alt: "BMW 520i F10 Stage 1 güç yazılımı — Bursa OZECU chip tuning",
+    extra: "Termostat Yazılımı · 103°C → 95°C",
+    alt: "BMW 520i F10 Stage 1 güç yazılımı ve termostat yazılımı — Bursa OZECU chip tuning",
     w: 1206,
     h: 1494,
   },
@@ -24,7 +25,7 @@ const works: Work[] = [
   {
     img: "/images/vehicles/1.5dci_megane3_coupe.jpeg",
     title: "Renault Megane 3 Coupe",
-    process: "1.5 dCi — Stage 1 Yazılım",
+    process: "Stage 1 Güç Yazılımı · 1.5 dCi",
     alt: "Renault Megane 3 Coupe 1.5 dCi güç yazılımı — Bursa OZECU chip tuning",
     w: 1206,
     h: 1497,
@@ -32,7 +33,7 @@ const works: Work[] = [
   {
     img: "/images/vehicles/1.3mjet_albea.jpeg",
     title: "Fiat Albea",
-    process: "1.3 Multijet — Stage 1 Yazılım",
+    process: "Stage 1 Güç Yazılımı · 1.3 Multijet",
     alt: "Fiat Albea 1.3 Multijet ECU yazılımı — Bursa OZECU chip tuning",
     w: 1536,
     h: 2048,
@@ -40,7 +41,7 @@ const works: Work[] = [
   {
     img: "/images/vehicles/1.3mjet_fiorino.jpeg",
     title: "Fiat Fiorino",
-    process: "1.3 Multijet — Stage 1 Yazılım",
+    process: "Stage 1 Güç Yazılımı · 1.3 Multijet",
     alt: "Fiat Fiorino 1.3 Multijet Stage 1 yazılım — Bursa OZECU chip tuning",
     w: 1536,
     h: 2048,
@@ -67,8 +68,9 @@ export default function Gallery() {
           OZECU Tarafından İşlem Yapılan<br />Araçlar
         </h2>
         <p className="section-sub reveal">
-          Bursa'da ECU yazılımı ve Stage 1 chip tuning uyguladığımız araçlardan bazıları. Her araca motor
-          tipine özel mühendis haritası hazırlanır.
+          Bursa'da hizmet veren atölyemizde ECU yazılımı, Stage 1 chip tuning ve termostat kalibrasyonu
+          uyguladığımız araçlardan bazıları. Her araç, motor donanımına ve ECU haritasına göre birebir
+          hazırlanır; orijinal yazılım her zaman yedeklenir.
         </p>
 
         <div
@@ -118,6 +120,7 @@ export default function Gallery() {
                   background: "linear-gradient(180deg, transparent 0%, rgba(10,10,10,0.92) 100%)",
                 }}
               >
+                <div style={{ width: 18, height: 2, background: "#e8161e", marginBottom: isMobile ? 5 : 7 }} />
                 <div
                   className="font-display"
                   style={{
@@ -143,6 +146,19 @@ export default function Gallery() {
                 >
                   {w.process}
                 </div>
+                {w.extra && (
+                  <div
+                    style={{
+                      fontSize: isMobile ? 9 : 10,
+                      color: "#aaa",
+                      fontWeight: 500,
+                      letterSpacing: 0.5,
+                      marginTop: 2,
+                    }}
+                  >
+                    {w.extra}
+                  </div>
+                )}
               </figcaption>
             </figure>
           ))}
