@@ -55,6 +55,15 @@ const works: Work[] = [
     w: 1206,
     h: 1496,
   },
+  {
+    img: "/images/vehicles/i30_1.6crdi.jpeg",
+    title: "Hyundai i30 1.6 CRDi",
+    process: "Stage 1 Güç Yazılımı",
+    extra: "128 HP → 160 HP · 260 Nm → 340 Nm",
+    alt: "Hyundai i30 1.6 CRDi Stage 1 güç yazılımı, 128 HP'den 160 HP'ye — Bursa OZECU",
+    w: 1206,
+    h: 1010,
+  },
 ];
 
 export default function Gallery() {
@@ -70,15 +79,15 @@ export default function Gallery() {
   }, []);
 
   return (
-    <section id="galeri" style={{ background: "#0a0a0a", padding: "96px 0", overflow: "hidden" }}>
+    <section id="galeri" aria-labelledby="gallery-title" style={{ background: "#0a0a0a", padding: "96px 0", overflow: "hidden" }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 40px" }}>
-        <p className="section-eyebrow reveal font-display">Referans Araçlar</p>
-        <h2 className="section-title reveal font-display">
+        <p className="section-eyebrow reveal font-display">Bursa ECU Yazılımı Referansları</p>
+        <h2 id="gallery-title" className="section-title reveal font-display">
           OZECU Tarafından İşlem Yapılan<br />Araçlar
         </h2>
         <p className="section-sub reveal">
-          Bursa'da hizmet veren atölyemizde ECU yazılımı, Stage 1 chip tuning ve termostat kalibrasyonu
-          uyguladığımız araçlardan bazıları. Her araç, motor donanımına ve ECU haritasına göre birebir
+          Bursa'da ECU yazılımı, Stage 1 chip tuning, termostat kalibrasyonu ve DTC arıza çözümleri
+          uyguladığımız gerçek araçlardan bazıları. Her çalışma, motor donanımına ve ECU haritasına göre
           hazırlanır; orijinal yazılım her zaman yedeklenir.
         </p>
 
@@ -93,6 +102,8 @@ export default function Gallery() {
           {works.map((w, i) => (
             <figure
               key={w.img}
+              itemScope
+              itemType="https://schema.org/ImageObject"
               className="gallery-card"
               style={{
                 margin: 0,
@@ -107,6 +118,7 @@ export default function Gallery() {
               <img
                 src={w.img}
                 alt={w.alt}
+                itemProp="contentUrl"
                 loading="lazy"
                 decoding="async"
                 width={w.w}
@@ -131,6 +143,7 @@ export default function Gallery() {
               >
                 <div style={{ width: 18, height: 2, background: "#e8161e", marginBottom: isMobile ? 5 : 7 }} />
                 <div
+                  itemProp="caption"
                   className="font-display"
                   style={{
                     fontSize: isMobile ? 14 : 17,
