@@ -46,6 +46,15 @@ const works: Work[] = [
     w: 1536,
     h: 2048,
   },
+  {
+    img: "/images/vehicles/audi_a4_2.0tdi.jpeg",
+    title: "Audi A4 2.0 TDI",
+    process: "Klape Yazılım Çözümü",
+    extra: "P2015 DTC Arıza Kodu Çözümü",
+    alt: "Audi A4 2.0 TDI klape yazılımı ve P2015 arıza kodu çözümü — Bursa OZECU",
+    w: 1206,
+    h: 1496,
+  },
 ];
 
 export default function Gallery() {
