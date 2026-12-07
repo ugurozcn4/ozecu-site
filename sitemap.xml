@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ozecu.com/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://ozecu.com/images/vehicles/520i_f10.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://ozecu.com/images/vehicles/316i_f30.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://ozecu.com/images/vehicles/1.5dci_megane3_coupe.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://ozecu.com/images/vehicles/1.3mjet_albea.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://ozecu.com/images/vehicles/1.3mjet_fiorino.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://ozecu.com/images/vehicles/audi_a4_2.0tdi.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://ozecu.com/images/vehicles/i30_1.6crdi.jpeg</image:loc></image:image>
+  </url>
+</urlset>
