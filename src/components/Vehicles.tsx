@@ -46,7 +46,7 @@ export default function Vehicles() {
           Her Araca<br />Özel Çözüm
         </h2>
         <p className="section-sub reveal">
-          Binek, ticari ve iş makinelerinde yazılım uyguluyoruz. Kategori seçin, o sınıfta neler yaptığımızı görün.
+          Bursa ve Nilüfer'de binek, ticari ve iş makinelerinde ECU yazılımı uyguluyoruz. Kategori seçin, o sınıfta neler yaptığımızı görün.
         </p>
 
         <div className="cat-tabs reveal" style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 32, borderBottom: "1px solid #242424" }}>

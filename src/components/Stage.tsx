@@ -56,7 +56,7 @@ export default function Stage() {
           Stage 1 · 2 · 3<br />Güç Paketleri
         </h2>
         <p className="section-sub reveal">
-          Aracının potansiyelini keşfet. Her stage, farklı donanım ve beklenti seviyesine göre hazırlanmış profesyonel yazılım paketidir.
+          Bursa'da sunduğumuz profesyonel yazılım paketleri: her stage, farklı donanım ve beklenti seviyesine göre hazırlanır.
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }} className="stage-grid">

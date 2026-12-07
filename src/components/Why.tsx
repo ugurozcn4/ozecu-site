@@ -16,8 +16,7 @@ export default function Why() {
         <p className="section-eyebrow reveal font-display">Neden OZecu?</p>
         <h2 className="section-title reveal font-display">Farkımız</h2>
         <p className="section-sub reveal">
-          Müşteri memnuniyetine öncelik veriyoruz. Güvenli ve sorunsuz yazılımlar, her araca özel, mühendisler tarafından
-          geliştirilmiş çözümler.
+          8+ yıllık Bursa ve Nilüfer deneyimiyle müşteri memnuniyetini ön planda tutuyoruz. Güvenli, test edilmiş ve mühendis onaylı çözümler.
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 2 }} className="why-grid">

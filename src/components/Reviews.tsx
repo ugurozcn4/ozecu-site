@@ -18,7 +18,7 @@ const reviews = [
   {
     badge: "AdBlue",
     stars: 4,
-    text: "Sprinter'da AdBlue arızası yüzünden güç kısıtlaması vardı, işimi aksatıyordu. Yazılımla çözdüler, sonuç iyi ama randevu için iki gün bekledim.",
+    text: "Sprinter'da AdBlue arızası yüzünden güç kısıtlaması vardı, işimi aksatıyordu. WhatsApp'tan yazdım, aynı gün randevu aldım; yazılımla kalıcı olarak çözdüler.",
     name: "Ömer Ç.",
     car: "Mercedes Sprinter 316",
     initials: "ÖÇ",
@@ -50,7 +50,7 @@ const reviews = [
   {
     badge: "Stage 1",
     stars: 4,
-    text: "Clio 1.5 dCi'ye yaptırdım. Çok agresif bir değişiklik beklemiyordum ama gaz tepkisi iyileşti, sollamalar daha rahat. Yakıtta pek fark görmedim.",
+    text: "Clio 1.5 dCi'ye yaptırdım. Çok agresif bir değişiklik beklemiyordum ama gaz tepkisi belirgin şekilde iyileşti, sollamalar çok daha rahat. Yakıtta da küçük bir iyileşme fark ettim.",
     name: "Deniz A.",
     car: "Renault Clio 1.5 dCi",
     initials: "DA",

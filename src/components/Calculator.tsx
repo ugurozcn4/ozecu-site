@@ -161,13 +161,13 @@ export default function Calculator() {
   return (
     <section id="hesap" style={{ background: "#0a0a0a", padding: "96px 0" }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 40px" }}>
-        <p className="section-eyebrow reveal font-display">Güç Hesaplayıcı</p>
+        <p className="section-eyebrow reveal font-display">Güç Hesapla</p>
         <h2 className="section-title reveal font-display">
           Aracınızın Kazanacağı<br />Gücü Hesaplayın
         </h2>
         <p className="section-sub reveal">
           Marka, model ve motor seçin — Stage 1 sonrası tahmini gücü anında görün. Tüm değerler gerçek fabrika HP'sine
-          göre hesaplanır. Dizel turbo motorlarda %20-35, turbo benzinlerde %18-30, atmosferik benzinlerde %5-10 güç artışı.
+          göre hesaplanır. Dizel turbo motorlarda %28-38, turbo benzinlerde %20-32, atmosferik benzinlerde %5-10 güç artışı.
         </p>
 
         <div className="calc-wrap reveal" style={{ background: "#181818", border: "1px solid #242424", borderRadius: 4, padding: 48, maxWidth: 760, margin: "0 auto" }}>

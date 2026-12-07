@@ -66,7 +66,7 @@ export default function Services() {
           Tüm Güç Yazılımı<br />Çözümleri
         </h2>
         <p className="section-sub reveal">
-          ECU optimizasyonundan arıza çözümlerine kadar tam kapsamlı hizmet. Her marka ve modele özel harita yazılımı.
+          Bursa'da ECU optimizasyonundan arıza çözümlerine kadar tam kapsamlı hizmet. Her marka ve modele özel harita yazılımı.
           Güvenli, sorunsuz, mühendis onaylı.
         </p>
 
