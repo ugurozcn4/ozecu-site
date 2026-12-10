@@ -144,7 +144,7 @@ export default function Gallery() {
                     background: "#111",
                   }}
                 >
-                  <div style={{ position: "relative", minHeight: isMobile ? 300 : 430, overflow: "hidden" }}>
+                  <div style={{ position: "relative", height: isMobile ? 300 : 430, overflow: "hidden", background: "#0a0a0a", display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <img
                       src={work.img}
                       alt={work.alt}
@@ -157,8 +157,7 @@ export default function Gallery() {
                         display: "block",
                         width: "100%",
                         height: "100%",
-                        minHeight: isMobile ? 300 : 430,
-                        objectFit: "cover",
+                        objectFit: "contain",
                         objectPosition: "center",
                       }}
                     />
@@ -184,7 +183,7 @@ export default function Gallery() {
                     }}
                   >
                     <div style={{ color: "#e8161e", fontSize: 11, fontWeight: 700, letterSpacing: 2, marginBottom: 18 }}>
-                      {String(index + 1).padStart(2, "0")} / {String(works.length).padStart(2, "0")} · REFERANS ARAÇ
+                      REFERANS ARAÇ
                     </div>
                     <div style={{ width: 32, height: 3, background: "#e8161e", marginBottom: 18 }} />
                     <div

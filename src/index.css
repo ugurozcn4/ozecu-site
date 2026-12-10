@@ -242,8 +242,4 @@ body {
   .hero-content {
     padding: 0 20px !important;
   }
-  /* Vehicle section mobile padding */
-  #araclar > div {
-    padding: 0 20px !important;
-  }
 }
